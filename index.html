@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KartuQuest — Swipe. Save. Spend on Solana.</title>
+<meta name="description" content="A swipe-first spending game for Indonesia that turns daily missions into a real virtual card on Solana, powered by Vibed white-label cards.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<header class="topbar">
+  <a class="brand" href="#play"><img src="assets/logo.png" alt="KartuQuest coin logo" width="44" height="44"><span>Kartu<strong>Quest</strong></span></a>
+  <nav>
+    <a href="#play">Play</a><a href="#card">Virtual card</a><a href="#collection">Collection</a><a href="#how">How it works</a>
+  </nav>
+  <div class="wallet-chip" title="Demo coins, not crypto"><span class="coin-dot"></span><b id="coinBalance">0</b> coins</div>
+</header>
+
+<main>
+<section class="hero" id="play">
+  <div class="hero-copy">
+    <p class="kicker">🇮🇩 Built for Indonesia · Built on Solana · Vibed white-label virtual card</p>
+    <h1>Swipe today.<br>Spend anywhere.</h1>
+    <p class="lede">Twelve daily spending missions. Swipe <b>right</b> to load a mission into your virtual-card envelope, swipe <b>left</b> to save it. Finish the deck, rip a collectible card-skin pack, and turn a budgeting habit into a card you can actually tap.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#deck">▶ Play the deck — no wallet needed</a>
+      <button class="btn btn-ghost" id="shareBtn" type="button">Download share card PNG</button>
+    </div>
+    <ul class="proof-row">
+      <li><b>10 sec</b><span>to first swipe, guest mode</span></li>
+      <li><b>12</b><span>missions per daily deck</span></li>
+      <li><b>4</b><span>spending envelopes</span></li>
+      <li><b>$0</b><span>to play the demo</span></li>
+    </ul>
+    <p class="honest">Honest status: this public demo is a labeled simulation. No card is issued and no USDC moves here. The real virtual card switches on with a Vibed sandbox key after hackathon application — the server adapter in this repo is ready for it.</p>
+  </div>
+
+  <div class="phone" id="deck" aria-label="Playable mission deck">
+    <div class="phone-head">
+      <div><small>Daily deck</small><b id="deckProgress">Mission 1 / 12</b></div>
+      <div class="streak">🔥 <b id="streak">1</b> day streak</div>
+    </div>
+    <div class="budget-bar"><div id="budgetFill"></div></div>
+    <div class="budget-row"><span>Envelope budget <b>$50 demo</b></span><span id="budgetLeft">$50 left</span></div>
+
+    <div class="stack" id="stack"></div>
+
+    <div class="swipe-actions">
+      <button class="btn btn-save" id="saveBtn" type="button">← Save it</button>
+      <button class="btn btn-spend" id="spendBtn" type="button">Load card →</button>
+    </div>
+    <p class="hint">Drag the card, use the buttons, or press ← / → keys.</p>
+    <div class="score-row">
+      <div><small>XP</small><b id="xp">0</b></div>
+      <div><small>Tier</small><b id="tier">Newcomer</b></div>
+      <div><small>Saved</small><b id="saved">$0</b></div>
+      <div><small>Packs</small><b id="packs">0</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="card-section" id="card">
+  <div class="section-head">
+    <p class="kicker">Cards track · Vibed white-label</p>
+    <h2>Your quest becomes a virtual card</h2>
+    <p>Every right-swipe fills an envelope. When the deck ends, that plan is exactly what a Vibed virtual card loads: issue the card, top it up in USDC on Solana, add it to Apple Pay / Google Pay, freeze it in one tap.</p>
+  </div>
+  <div class="card-grid">
+    <div>
+      <div class="vcard" id="vcard">
+        <div class="vcard-top"><img src="assets/logo.png" alt="" width="40" height="40"><span>KartuQuest</span><span class="vcard-badge" id="vcardBadge">DEMO SIMULATION</span></div>
+        <div class="vcard-chip"></div>
+        <div class="vcard-number" id="vcardNumber">•••• •••• •••• 4242</div>
+        <div class="vcard-bottom"><span>VIRTUAL CARD · SOLANA USDC</span><b id="vcardBalance">$0.00</b></div>
+        <div class="vcard-shine"></div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-primary" id="issueBtn" type="button">Issue virtual card (simulation)</button>
+        <button class="btn btn-ghost" id="freezeBtn" type="button" disabled>Freeze</button>
+      </div>
+      <p class="hint" id="cardStatus">Not issued yet. Simulation mirrors the Vibed sandbox shape: <code>pp_test_*</code> id, <code>livemode:false</code>, activation pending after first top-up.</p>
+      <div class="envelopes" id="envelopes"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Top-up quote — real Vibed pricing</h3>
+      <p class="panel-sub">From the public Vibed Cards API docs (checked 26 Dec 2026): new virtual card <b>$20.10</b> one-time, top-up fee <b>3%</b> on top, first top-up minimum <b>$10</b>, later minimum <b>$9</b>. The card receives the full amount.</p>
+      <label class="amount-label" for="topupAmount">Top-up amount (USD)</label>
+      <div class="amount-row">
+        <button type="button" class="chip" data-amount="10">$10</button>
+        <button type="button" class="chip" data-amount="25">$25</button>
+        <button type="button" class="chip" data-amount="50">$50</button>
+        <input id="topupAmount" type="number" min="0" step="1" value="25" inputmode="decimal">
+      </div>
+      <dl class="quote" id="quote"></dl>
+      <button class="btn btn-primary btn-wide" id="topupBtn" type="button">Simulate top-up</button>
+      <ol class="api-log" id="apiLog" aria-label="Simulated API log"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="collection" id="collection">
+  <div class="section-head">
+    <p class="kicker">Collectible loop</p>
+    <h2>Rip a pack. Wear the skin.</h2>
+    <p>One pack every six decisions. Skins dress your virtual card — common warung warmth to a 1% Solana Sunrise. Duplicates convert to coins, never a dead pull.</p>
+  </div>
+  <div class="pack-row">
+    <button class="pack" id="packBtn" type="button"><span class="pack-tear"></span><b>QUEST PACK</b><small id="packCount">Earn a pack: swipe 6 missions</small></button>
+    <div class="reveal" id="reveal" aria-live="polite"><p>Your pull appears here.</p></div>
+  </div>
+  <div class="skin-grid" id="skinGrid"></div>
+</section>
+
+<section class="how" id="how">
+  <div class="section-head">
+    <p class="kicker">How it works</p>
+    <h2>Game first. Card underneath.</h2>
+  </div>
+  <div class="steps">
+    <article><span>01</span><h3>Swipe the deck</h3><p>Guest mode, no wallet popup. Right loads an envelope, left banks the save. A $50 demo budget makes every swipe a real trade-off.</p></article>
+    <article><span>02</span><h3>Issue the virtual card</h3><p>Server calls <code>POST /api/v1/cards</code> with a Vibed key that never touches the browser, an idempotency key, and your user id as <code>client_ref</code>.</p></article>
+    <article><span>03</span><h3>Top up in USDC</h3><p><code>POST /cards/{id}/topup</code> answers processing and lands with a <code>topup.completed</code> webhook. Partner fee 0–3% is set in the dashboard.</p></article>
+    <article><span>04</span><h3>Tap and come back</h3><p>Wallet link adds the card to Apple Pay / Google Pay. Daily deck, streak, skins and share cards bring the user back tomorrow.</p></article>
+  </div>
+  <div class="status-table" role="table" aria-label="Integration status">
+    <div role="row"><b>Now (this demo)</b><span>Playable game + labeled simulation of the Vibed sandbox shapes + exact public pricing quotes.</span></div>
+    <div role="row"><b>After application</b><span>Vibed sandbox key (<code>vbd_test_</code>, free, fake $1,000): same adapter, real sandbox cards, signed webhooks, simulated purchases.</span></div>
+    <div role="row"><b>Live</b><span>Swap test key for live key, fund API balance in USDC. Card $20.10 + first top-up ≥$10 — only with explicit user payment, never silently.</span></div>
+  </div>
+</section>
+
+<section class="finale">
+  <img src="assets/logo.png" alt="KartuQuest glossy coin logo" width="96" height="96">
+  <h2>Budgeting people quit.<br>Quests people finish.</h2>
+  <p>KartuQuest turns the first Solana dollar into a daily game — then gives it somewhere real to spend.</p>
+  <a class="btn btn-primary" href="#deck">Play today's deck</a>
+</section>
+</main>
+
+<footer>
+  <p>KartuQuest · Solo build by Agung Premana (Lyso), Indonesia · Vibed Hackathon — Cards track</p>
+  <p>Demo simulation only: no real card, balance, transaction or prize is represented on this page. Vibed pricing quoted from public docs; re-read <code>GET /api/v1/pricing</code> before any live charge.</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

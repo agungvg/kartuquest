@@ -1,0 +1,10 @@
+{
+  "name": "kartuquest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Swipe-first spending game that becomes a virtual card on Solana (Vibed white-label Cards API).",
+  "scripts": {
+    "test": "node tests/logic.test.mjs",
+    "serve": "python3 -m http.server 8000"
+  }
+}
