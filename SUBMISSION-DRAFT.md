@@ -14,7 +14,7 @@ Team: Agung Premana (Lyso), solo, Indonesia · GitHub: agungvg
 - Status: Playable public demo (labeled simulation, exact public Vibed
   pricing) + sandbox-ready server adapter + 12 passing tests. Requesting
   sandbox access to run real sandbox cards and simulated purchases.
-- Repo: (fill after publish) · Live demo: (fill after publish)
+- Repo: https://github.com/agungvg/kartuquest · Live demo: https://agungvg.github.io/kartuquest/
 - Demo video: ≤3 min per DEMO-SCRIPT.md (record after sandbox access if possible)
 
 ## Final submission checklist (from official page)

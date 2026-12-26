@@ -6,6 +6,8 @@ A swipe-first spending game for Indonesia that turns daily missions into a real
 **virtual card** on Solana, built for the **Vibed Hackathon (Cards track)** on
 Vibed's white-label Cards API.
 
+**Live demo:** https://agungvg.github.io/kartuquest/ · **Repo:** https://github.com/agungvg/kartuquest
+
 **Play:** guest mode, no wallet. Twelve daily missions — swipe right to load a
 mission into a spending envelope (Food / Transport / Games / Shopping), swipe
 left to save it. A $50 demo budget makes every swipe a trade-off. Every six
